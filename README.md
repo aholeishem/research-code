@@ -1,0 +1,44 @@
+# Research code
+
+This repository holds the code for papers by Shimon Rudy Malka, one folder per paper.
+Each folder has its own README that says what the scripts compute and how to reproduce the
+results.
+
+| Folder | Paper |
+| --- | --- |
+| [`rise-and-retreat-of-sparsity/`](rise-and-retreat-of-sparsity/) | *The rise and retreat of sparsity: high-dimensional econometrics in retrospect* |
+
+## Setting up an environment
+
+The code uses Python 3.12. The versions in `requirements.txt` are those used for the results
+in this repository.
+
+With `pip`:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Or with [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt
+```
+
+## Running the tests
+
+From the root of the repository:
+
+```sh
+python -m pytest -q rise-and-retreat-of-sparsity
+```
+
+or, from a paper's folder, `make test`.
+
+## License
+
+MIT; see [`LICENSE`](LICENSE).

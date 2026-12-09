@@ -1,0 +1,14 @@
+R = 100 per cell; n = 300; seeds 2026120900 + cell index
+sparse   p/n=0.25 cjn     OLS: bias -0.005 cov 0.87  PDS: bias -0.003 cov 0.90  DML: bias +0.020 cov 0.87
+sparse   p/n=0.25 simple  OLS: bias -0.003 cov 0.90  PDS: bias -0.002 cov 0.91  DML: bias +0.024 cov 0.93
+sparse   p/n=1.0  cjn     PDS: bias -0.004 cov 0.98  DML: bias +0.035 cov 0.90
+sparse   p/n=1.0  simple  PDS: bias -0.005 cov 0.96  DML: bias +0.033 cov 0.94
+decaying p/n=0.25 cjn     OLS: bias -0.005 cov 0.98  PDS: bias +0.047 cov 0.87  DML: bias +0.028 cov 0.93
+decaying p/n=0.25 simple  OLS: bias +0.008 cov 0.94  PDS: bias +0.061 cov 0.85  DML: bias +0.040 cov 0.93
+decaying p/n=1.0  cjn     PDS: bias +0.055 cov 0.83  DML: bias +0.054 cov 0.87
+decaying p/n=1.0  simple  PDS: bias +0.057 cov 0.86  DML: bias +0.050 cov 0.89
+dense    p/n=0.25 cjn     OLS: bias -0.007 cov 0.90  PDS: bias +0.493 cov 0.00  DML: bias +0.007 cov 0.90
+dense    p/n=0.25 simple  OLS: bias -0.011 cov 0.94  PDS: bias +0.487 cov 0.00  DML: bias +0.006 cov 0.86
+dense    p/n=1.0  cjn     PDS: bias +0.490 cov 0.00  DML: bias +0.375 cov 0.01
+dense    p/n=1.0  simple  PDS: bias +0.490 cov 0.00  DML: bias +0.376 cov 0.01
+run time 5.9 min (single-threaded)

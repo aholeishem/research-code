@@ -1,0 +1,4 @@
+seed=20261209 n=300 R=200 alpha=0.5 s_sparse=5 rho=0.707107 (decaying design, batch 2 on) grid=[0.1, 0.25, 0.5, 0.75, 0.9, 1.0, 1.25, 1.5, 2.0]
+DML folds=5 LassoCV={'cv': 5, 'alphas': 30, 'eps': 0.01, 'max_iter': 2000, 'tol': 0.001}
+batch of 18 cells (homoskedastic, sparse and dense): 26.2 min (single-threaded)
+batch of 36 cells: 42.9 min (single-threaded)

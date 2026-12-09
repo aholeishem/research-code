@@ -1,0 +1,10 @@
+R = 40 per cell; n = 300; seed 2026120901 + cell index
+rho=0.500 p/n=0.25 PDS: bias +0.021 cov 0.93  DML: bias +0.024 cov 0.93
+rho=0.500 p/n=1.0  PDS: bias +0.009 cov 0.93  DML: bias +0.022 cov 0.90
+rho=0.707 p/n=0.25 PDS: bias +0.031 cov 0.97  DML: bias +0.021 cov 0.97
+rho=0.707 p/n=1.0  PDS: bias +0.053 cov 0.75  DML: bias +0.052 cov 0.80
+rho=0.800 p/n=0.25 PDS: bias +0.086 cov 0.65  DML: bias +0.037 cov 0.93
+rho=0.800 p/n=1.0  PDS: bias +0.085 cov 0.78  DML: bias +0.069 cov 0.75
+rho=0.900 p/n=0.25 PDS: bias +0.156 cov 0.28  DML: bias +0.027 cov 0.90
+rho=0.900 p/n=1.0  PDS: bias +0.220 cov 0.12  DML: bias +0.103 cov 0.55
+run time 1.4 min (single-threaded)

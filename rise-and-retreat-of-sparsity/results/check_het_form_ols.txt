@@ -1,0 +1,14 @@
+OLS only, R = 200 per cell; seeds 2026120950 + cell index
+sparse   p/n=0.5  cjn     OLS (CJN s.e.): cov 0.96 over 200/200 replications
+sparse   p/n=0.5  simple  OLS (CJN s.e.): cov 0.94 over 200/200 replications
+sparse   p/n=0.75 cjn     OLS (CJN s.e.): cov 0.91 over 199/200 replications
+sparse   p/n=0.75 simple  OLS (CJN s.e.): cov 0.91 over 199/200 replications
+sparse   p/n=0.9  cjn     OLS (CJN s.e.): cov 0.81 over 134/200 replications
+sparse   p/n=0.9  simple  OLS (CJN s.e.): cov 0.71 over 143/200 replications
+dense    p/n=0.5  cjn     OLS (CJN s.e.): cov 0.94 over 200/200 replications
+dense    p/n=0.5  simple  OLS (CJN s.e.): cov 0.93 over 200/200 replications
+dense    p/n=0.75 cjn     OLS (CJN s.e.): cov 0.90 over 198/200 replications
+dense    p/n=0.75 simple  OLS (CJN s.e.): cov 0.88 over 198/200 replications
+dense    p/n=0.9  cjn     OLS (CJN s.e.): cov 0.82 over 134/200 replications
+dense    p/n=0.9  simple  OLS (CJN s.e.): cov 0.73 over 130/200 replications
+run time 0.3 min (single-threaded)
