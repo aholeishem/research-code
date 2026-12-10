@@ -1,0 +1,57 @@
+# I-sparse done 331s
+# T-sparse done 829s
+# I-dense done 1163s
+  design  x_new  method   bias  rmse  rmse_rel  cover  len_rel  reps      mu
+I-sparse sparse  oracle  0.000 0.077     0.770  0.933    2.793   150     NaN
+I-sparse sparse   lasso -0.142 0.169     1.687    NaN      NaN   150     NaN
+I-sparse sparse   ridge -0.340 0.345     3.448    NaN      NaN   150     NaN
+I-sparse sparse      LF -0.002 0.131     1.308  0.940    4.930   150   0.071
+I-sparse sparse     ROT -0.012 0.109     1.086  0.913    3.731   150     NaN
+I-sparse sparse    TDML  0.001 0.130     1.297  0.927    4.583   150     NaN
+I-sparse sparse TDML_RF  0.001 0.131     1.310  0.940    4.601   150     NaN
+I-sparse sparse  DMLgen  0.002 0.125     1.251  0.953    4.811   150     NaN
+I-sparse  dense  oracle  0.015 0.162     0.133  0.933    0.483   150     NaN
+I-sparse  dense   lasso -0.026 0.388     0.317    NaN      NaN   150     NaN
+I-sparse  dense   ridge -0.058 0.841     0.682    NaN      NaN   150     NaN
+I-sparse  dense      LF -0.112 1.256     1.026  0.980    4.733   150   0.071
+I-sparse  dense     ROT -0.041 1.071     0.885  0.967    3.659   150     NaN
+I-sparse  dense    TDML -0.086 1.350     1.117  0.967    4.631   150     NaN
+I-sparse  dense TDML_RF -0.078 1.376     1.137  0.967    4.660   150     NaN
+I-sparse  dense  DMLgen -0.050 1.349     1.116  0.973    4.970   150     NaN
+T-sparse sparse  oracle -0.003 0.070     0.450  0.947    1.785   150     NaN
+T-sparse sparse   lasso -0.146 0.169     1.081    NaN      NaN   150     NaN
+T-sparse sparse   ridge -0.352 0.356     2.281    NaN      NaN   150     NaN
+T-sparse sparse      LF -0.028 0.197     1.261  0.947    4.688   150   0.071
+T-sparse sparse     ROT -0.008 0.129     0.827  0.913    2.893   150     NaN
+T-sparse sparse    TDML  0.028 0.148     0.948  0.907    3.549   150     NaN
+T-sparse sparse TDML_RF -0.001 0.118     0.755  0.953    2.989   150     NaN
+T-sparse sparse  DMLgen  0.094 0.206     1.321  0.880    4.110   150     NaN
+T-sparse  dense  oracle -0.020 0.172     0.142  0.933    0.470   150     NaN
+T-sparse  dense   lasso  0.058 0.401     0.327    NaN      NaN   150     NaN
+T-sparse  dense   ridge  0.063 0.885     0.725    NaN      NaN   150     NaN
+T-sparse  dense      LF  0.130 1.219     1.007  0.973    3.982   150   0.047
+T-sparse  dense     ROT  0.097 0.860     0.699  0.920    2.539   150     NaN
+T-sparse  dense    TDML  0.060 0.981     0.803  0.933    2.939   150     NaN
+T-sparse  dense TDML_RF  0.061 0.864     0.708  0.927    2.708   150     NaN
+T-sparse  dense  DMLgen  0.080 1.020     0.836  0.913    2.959   150     NaN
+ I-dense sparse   lasso  0.131 0.143     1.431    NaN      NaN   150     NaN
+ I-dense sparse   ridge  0.108 0.117     1.175    NaN      NaN   150     NaN
+ I-dense sparse      LF  0.017 0.132     1.316  0.973    5.994   150   0.071
+ I-dense sparse     ROT  0.023 0.143     1.427  0.867    4.359   150     NaN
+ I-dense sparse    TDML -0.002 0.168     1.678  0.900    5.681   150     NaN
+ I-dense sparse TDML_RF -0.003 0.167     1.673  0.913    5.703   150     NaN
+ I-dense sparse  DMLgen -0.001 0.168     1.677  0.887    5.655   150     NaN
+ I-dense  dense   lasso  0.260 1.035     0.838    NaN      NaN   150     NaN
+ I-dense  dense   ridge  0.166 0.871     0.704    NaN      NaN   150     NaN
+ I-dense  dense      LF  0.065 1.579     1.280  0.967    5.948   150   0.071
+ I-dense  dense     ROT  0.103 1.501     1.224  0.907    4.423   150     NaN
+ I-dense  dense    TDML  0.036 1.753     1.434  0.960    5.684   150     NaN
+ I-dense  dense TDML_RF  0.005 1.738     1.425  0.960    5.722   150     NaN
+ I-dense  dense  DMLgen -0.047 1.747     1.429  0.953    5.659   150     NaN
+I-sparse sparse  ridge* -0.153 0.204     2.041    NaN      NaN   150   0.001
+I-sparse  dense  ridge* -0.055 0.828     0.671    NaN      NaN   150 251.189
+T-sparse sparse  ridge* -0.177 0.226     1.446    NaN      NaN   150   7.943
+T-sparse  dense  ridge*  0.076 0.860     0.702    NaN      NaN   150 251.189
+ I-dense sparse  ridge*  0.081 0.107     1.065    NaN      NaN   150  63.096
+ I-dense  dense  ridge*  0.188 0.839     0.679    NaN      NaN   150 251.189
+# total 1163s, R=150, n=200, p=300, core_only=False

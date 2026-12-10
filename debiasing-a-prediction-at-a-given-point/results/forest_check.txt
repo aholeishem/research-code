@@ -1,0 +1,11 @@
+# forest_check.py: Toeplitz(0.7), sparse beta0, n=200, p=300, R=50 (seed 300)
+x_new = sparse
+  est     RMSE/bound 1.053   bias/bound +0.432   R2_g median +0.837 (range +0.577 to +0.902)
+  est-RF  RMSE/bound 0.856   bias/bound +0.160   R2_g median +0.234 (range +0.126 to +0.362)
+  est-0   RMSE/bound 0.820   bias/bound +0.037   R2_g median +0.000 (range +0.000 to +0.000)
+  corr(err est-RF, err est-0) = 0.989;  corr(err est-RF, err est) = 0.910
+x_new = dense
+  est     RMSE/bound 0.754   bias/bound +0.164   R2_g median +0.057 (range -0.222 to +0.307)
+  est-RF  RMSE/bound 0.661   bias/bound +0.131   R2_g median +0.082 (range -0.031 to +0.135)
+  est-0   RMSE/bound 0.652   bias/bound +0.127   R2_g median +0.000 (range +0.000 to +0.000)
+  corr(err est-RF, err est-0) = 0.978;  corr(err est-RF, err est) = 0.906

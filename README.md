@@ -7,11 +7,14 @@ results.
 | Folder | Paper |
 | --- | --- |
 | [`rise-and-retreat-of-sparsity/`](rise-and-retreat-of-sparsity/) | *The rise and retreat of sparsity: high-dimensional econometrics in retrospect* |
+| [`debiasing-a-prediction-at-a-given-point/`](debiasing-a-prediction-at-a-given-point/) | *Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation* |
 
 ## Setting up an environment
 
 The code uses Python 3.12. The versions in `requirements.txt` are those used for the results
-in this repository.
+in this repository. Not every paper needs every package: pandas and cvxpy are used only in
+`debiasing-a-prediction-at-a-given-point/` (cvxpy only by its validation). Each folder's README
+says what it needs.
 
 With `pip`:
 
@@ -35,6 +38,7 @@ From the root of the repository:
 
 ```sh
 python -m pytest -q rise-and-retreat-of-sparsity
+python -m pytest -q debiasing-a-prediction-at-a-given-point
 ```
 
 or, from a paper's folder, `make test`.
