@@ -10,13 +10,15 @@ results.
 | [`debiasing-a-prediction-at-a-given-point/`](debiasing-a-prediction-at-a-given-point/) | *Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation* |
 | [`cross-fitting-as-one-draw/`](cross-fitting-as-one-draw/) | *Cross-fitting as one draw from the split distribution: a research note* |
 | [`prediction-intervals-for-cross-fitted-ml/`](prediction-intervals-for-cross-fitted-ml/) | *Prediction intervals for cross-fitted machine learning: a research note* |
+| [`what-does-a-block-change/`](what-does-a-block-change/) | *What does a block change? Excursion effects of monitor interventions in agent trajectories* |
 
 ## Setting up an environment
 
 The code uses Python 3.12. The versions in `requirements.txt` are those used for the results
-in this repository. Not every paper needs every package: pandas and cvxpy are used only in
-`debiasing-a-prediction-at-a-given-point/` (cvxpy only by its validation). Each folder's README
-says what it needs.
+in this repository. Not every paper needs every package: pandas is used only in
+`debiasing-a-prediction-at-a-given-point/` and `what-does-a-block-change/`; cvxpy only by the
+validation in the first of these; pyarrow and statsmodels only in the second (for its cache of
+per-replication results, and in its tests). Each folder's README says what it needs.
 
 With `pip`:
 
@@ -41,6 +43,7 @@ From the root of the repository:
 ```sh
 python -m pytest -q rise-and-retreat-of-sparsity
 python -m pytest -q debiasing-a-prediction-at-a-given-point
+python -m pytest -q what-does-a-block-change
 ```
 
 or, from a paper's folder, `make test`. The folders `cross-fitting-as-one-draw/` and

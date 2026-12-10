@@ -1,0 +1,6 @@
+Varying-effects NULL; R = 1000; B = 199; c0 = 0.1; sigma = sign(x_5); controls none, pred; data seeds namespace 10, randomization draws namespace 11
+cell N=1000 h=0.25: 9.7s wall, 9.3s CPU
+cell N=4000 h=0.25: 41.8s wall, 39.4s CPU
+cell N=1000 h=0.5: 20.3s wall, 19.8s CPU
+cell N=4000 h=0.5: 90.6s wall, 88.3s CPU
+total runtime 162.4s wall

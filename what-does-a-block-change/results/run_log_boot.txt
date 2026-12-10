@@ -1,0 +1,12 @@
+Bootstrap and randomization tests of the moderated fit; R = 1000; B = 199; weights rademacher, webb; controls none, pred; seeds as in run_sims.py, bootstrap draws from namespace 9
+cell retry N=1000 h=0.25: 13.1s wall, 12.9s CPU
+cell retry N=4000 h=0.25: 48.5s wall, 48.2s CPU
+cell retry N=1000 h=0.5: 22.7s wall, 22.5s CPU
+cell retry N=4000 h=0.5: 87.9s wall, 87.0s CPU
+cell deter N=1000 h=0.5: 20.2s wall, 20.0s CPU
+cell deter N=4000 h=0.5: 79.6s wall, 78.9s CPU
+cell null N=1000 h=0.25: 9.8s wall, 9.6s CPU
+cell null N=4000 h=0.25: 36.1s wall, 35.9s CPU
+cell null N=1000 h=0.5: 16.6s wall, 16.3s CPU
+cell null N=4000 h=0.5: 64.8s wall, 64.1s CPU
+total runtime 399.3s wall, CPU 395.5s

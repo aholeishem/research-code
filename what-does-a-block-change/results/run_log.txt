@@ -1,0 +1,51 @@
+Simulation; R = 2000; master seed 606001
+truth retry h=0.10 a=0.25: M=1000000, 0.8s
+truth retry h=0.15 a=0.25: M=1000000, 1.0s
+truth retry h=0.20 a=0.25: M=1000000, 1.0s
+truth retry h=0.25 a=0.25: M=1000000, 1.1s
+truth retry h=0.30 a=0.25: M=1000000, 1.2s
+truth retry h=0.35 a=0.25: M=1000000, 1.3s
+truth retry h=0.40 a=0.25: M=1000000, 1.4s
+truth retry h=0.45 a=0.25: M=1000000, 1.7s
+truth retry h=0.50 a=0.25: M=1000000, 1.8s
+truth retry h=0.55 a=0.25: M=1000000, 1.9s
+truth retry h=0.60 a=0.25: M=1000000, 2.0s
+truth retry h=0.65 a=0.25: M=1000000, 2.2s
+truth retry h=0.70 a=0.25: M=1000000, 2.5s
+truth deter h=0.50 a=0.25: M=2000000, 3.4s
+truth null h=0.25 a=0.25: M=1000000, 1.2s
+truth null h=0.50 a=0.25: M=1000000, 1.6s
+truth tied h=0.25 a=0.25: M=1000000, 1.3s
+truth tied h=0.75 a=0.25: M=1000000, 2.5s
+truth retry_thr h=0.30 a=0.00: M=4000000, 5.4s
+truth null_thr h=0.30 a=0.00: M=1000000, 1.2s
+truth tied_thr h=0.25 a=0.00: M=1000000, 1.3s
+truth total 37.9s
+fixed retry N=250 h=0.25: 3.1s
+fixed retry N=1000 h=0.25: 11.4s
+fixed retry N=4000 h=0.25: 44.6s
+fixed retry N=250 h=0.5: 4.0s
+fixed retry N=1000 h=0.5: 16.1s
+fixed retry N=4000 h=0.5: 62.3s
+fixed deter N=1000 h=0.5: 14.1s
+fixed deter N=4000 h=0.5: 54.7s
+fixed null N=250 h=0.25: 2.5s
+fixed null N=1000 h=0.25: 9.3s
+fixed null N=4000 h=0.25: 36.0s
+fixed null N=250 h=0.5: 3.4s
+fixed null N=1000 h=0.5: 13.1s
+fixed null N=4000 h=0.5: 54.9s
+fixed tied N=1000 h=0.25: 9.4s
+fixed tied N=4000 h=0.25: 38.8s
+fixed tied N=1000 h=0.75: 18.0s
+fixed tied N=4000 h=0.75: 71.2s
+adaptive N=1000: 11.3s; mean final h 0.271
+adaptive N=4000: 44.0s; mean final h 0.270
+frozen N=1000 (burn-in 3 batches): 11.6s; mean frozen h 0.273 (SD 0.040)
+frozen N=4000 (burn-in 3 batches): 44.4s; mean frozen h 0.274 (SD 0.039)
+rd retry N=1000: 13.3s; mean bandwidth 0.369; clipped 0.0000
+rd retry N=4000: 40.9s; mean bandwidth 0.369; clipped 0.0000
+rd null N=1000: 12.2s; mean bandwidth 0.381; clipped 0.0000
+rd null N=4000: 36.9s; mean bandwidth 0.383; clipped 0.0000
+h_infinity (fixed point of the adaptive rule) = 0.2706
+total runtime 726.3s

@@ -1,0 +1,22 @@
+Gram matrix and clip check; 1,000,000 sessions per setting, a = 0.25, clip 3.0; seeds: namespace 15 of SEED = 606001
+RETRY h=0.25: 1.4s; band steps/session 0.696; rank 19; smallest eigenvalue 0.000294 (without the current score 0.000294); clip binds: covariates 0.00281, current score 0.00000, previous score 0.00029
+RETRY h=0.5: 1.4s; band steps/session 1.480; rank 19; smallest eigenvalue 0.00114 (without the current score 0.00114); clip binds: covariates 0.00283, current score 0.00000, previous score 0.00030
+DETER h=0.5: 1.6s; band steps/session 1.291; rank 19; smallest eigenvalue 0.000942 (without the current score 0.000942); clip binds: covariates 0.00285, current score 0.00000, previous score 0.00036
+NULL h=0.25: 1.7s; band steps/session 0.554; rank 19; smallest eigenvalue 0.000141 (without the current score 0.000141); clip binds: covariates 0.00281, current score 0.00000, previous score 0.00032
+NULL h=0.5: 1.5s; band steps/session 1.177; rank 19; smallest eigenvalue 0.000589 (without the current score 0.000589); clip binds: covariates 0.00278, current score 0.00000, previous score 0.00035
+tied h=0.25: 1.5s; band steps/session 0.732; rank 18; smallest eigenvalue 0 (without the current score 0.000591); clip binds: covariates 0.00285, current score 0.00000, previous score 0.00006
+tied h=0.75: 1.6s; band steps/session 2.512; rank 19; smallest eigenvalue 0.00232 (without the current score 0.00232); clip binds: covariates 0.00281, current score 0.00000, previous score 0.00008
+RETRY, adaptive range h=0.1: 1.4s; band steps/session 0.273; rank 19; smallest eigenvalue 4.78e-05 (without the current score 4.78e-05); clip binds: covariates 0.00290, current score 0.00000, previous score 0.00023
+RETRY, adaptive range h=0.2: 1.3s; band steps/session 0.551; rank 19; smallest eigenvalue 0.000188 (without the current score 0.000188); clip binds: covariates 0.00289, current score 0.00000, previous score 0.00029
+RETRY, adaptive range h=0.2706: 1.3s; band steps/session 0.752; rank 19; smallest eigenvalue 0.000339 (without the current score 0.000339); clip binds: covariates 0.00288, current score 0.00000, previous score 0.00026
+RETRY, adaptive range h=0.35: 1.6s; band steps/session 0.990; rank 19; smallest eigenvalue 0.000567 (without the current score 0.000567); clip binds: covariates 0.00286, current score 0.00000, previous score 0.00031
+RETRY, adaptive range h=0.5: 1.6s; band steps/session 1.478; rank 19; smallest eigenvalue 0.00113 (without the current score 0.00113); clip binds: covariates 0.00277, current score 0.00000, previous score 0.00030
+RETRY, adaptive range h=0.7: 1.5s; band steps/session 2.203; rank 19; smallest eigenvalue 0.00202 (without the current score 0.00202); clip binds: covariates 0.00280, current score 0.00000, previous score 0.00030
+SimGramRankTied = 18
+SimGramMinEigFixed = 1.4\times10^{-4}
+SimGramMinEigAda = 4.8\times10^{-5}
+SimGramMinEigTied = 5.9\times10^{-4}
+SimClipCovMin = 0.28
+SimClipCovMax = 0.29
+SimClipPrevMax = 0.036
+SimGramSess = 1{,}000{,}000

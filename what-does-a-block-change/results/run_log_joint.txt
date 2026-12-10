@@ -1,0 +1,16 @@
+Small-sample tests of the moderated fit; R = 2000; seeds as in run_sims.py
+fixed retry N=250 h=0.25: 10.0s
+fixed retry N=1000 h=0.25: 37.1s
+fixed retry N=4000 h=0.25: 145.7s
+fixed retry N=250 h=0.5: 11.2s
+fixed retry N=1000 h=0.5: 43.9s
+fixed retry N=4000 h=0.5: 177.1s
+fixed deter N=1000 h=0.5: 41.6s
+fixed deter N=4000 h=0.5: 167.0s
+fixed null N=250 h=0.25: 9.5s
+fixed null N=1000 h=0.25: 36.6s
+fixed null N=4000 h=0.25: 144.4s
+fixed null N=250 h=0.5: 10.6s
+fixed null N=1000 h=0.5: 38.1s
+fixed null N=4000 h=0.5: 153.0s
+total runtime 1026.4s

@@ -1,0 +1,8 @@
+Threshold check: RETRY, tau = 0.0, delta = 0.05, M_fd = 4000000, M_fork = 4000000, window = 0.3, widths (0.05, 0.1, 0.2, 0.3, 0.5), M_band = 1000000; seeds namespaces 12-14
+finite differences: 7.3s
+threshold forks: 6.0s
+band forks: 6.4s
+total runtime 19.7s
+R: V(tau) = 0.8599; finite difference -0.0561 (s.e. 0.0006); -n(tau) = -0.0560 (s.e. 0.0003); beta_0 = 0.0413
+U: V(tau) = 0.3365; finite difference 0.1997 (s.e. 0.0011); -n(tau) = 0.1980 (s.e. 0.0005); beta_0 = -0.1461
+f(tau) = 1.3549 (s.e. 0.0014)

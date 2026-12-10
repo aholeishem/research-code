@@ -9,6 +9,8 @@ venv/
 
 # Outputs written by the scripts (figures, LaTeX macros, reruns)
 output/
+# Per-replication results of a full run (what-does-a-block-change/)
+_cache/
 
 # OS
 .DS_Store
