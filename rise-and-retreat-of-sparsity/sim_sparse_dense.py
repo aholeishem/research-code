@@ -93,7 +93,8 @@ RHO = 2 ** -0.5
 GRID = [0.1, 0.25, 0.5, 0.75, 0.9, 1.0, 1.25, 1.5, 2.0]
 DESIGNS = ["sparse", "decaying", "dense"]   # column order in the figures
 ERRORS = ["homo", "het"]
-# Seed block of each (errors, design); with GRID it fixes the seed of every cell.
+# Seed block of each (errors, design). The blocks are fixed: a new design gets a new block, so
+# the numbers of existing cells do not change.
 SEED_BLOCK = {("homo", "sparse"): 0, ("homo", "dense"): 1, ("homo", "decaying"): 2,
               ("het", "sparse"): 3, ("het", "decaying"): 4, ("het", "dense"): 5}
 R = int(os.environ.get("SIM_R", 200))
@@ -291,7 +292,8 @@ def numbers(rows, minutes):
     """LaTeX macros for the numbers quoted in the text.
 
     Names: Sim[Het]{Sparse,Decay,Dense}{OLS,PDS,DML}{Cov,Bias}{Ten,...,Two} per grid point,
-    ...{CovMin,CovMax,AbsBiasMax} over the grid."""
+    ...{CovMin,CovMax,AbsBiasMax} over the grid. Counts and shares of replications are taken
+    from the CSV (columns reps and reps_ci), not from SIM_R."""
     def get(errors, design, pn, e, key):
         for r in rows:
             if (r["errors"], r["design"], r["p_over_n"], r["estimator"]) == (errors, design, pn, e):
@@ -301,8 +303,10 @@ def numbers(rows, minutes):
     def pct(x):
         return f"{100 * x:.0f}\\%"
 
+    reps_all = {int(r["reps"]) for r in rows}
     m = {
-        "SimN": f"{N}", "SimR": f"{R}", "SimAlpha": f"{ALPHA}", "SimS": f"{S_SPARSE}",
+        "SimN": f"{N}", "SimR": f"{reps_all.pop() if len(reps_all) == 1 else R}",
+        "SimAlpha": f"{ALPHA}", "SimS": f"{S_SPARSE}",
         "SimMinutes": f"{minutes:.0f}",
     }
     for errors in ERRORS:
@@ -330,12 +334,12 @@ def numbers(rows, minutes):
     for pn in (0.25, 0.5):
         m[f"SimHetMaxLev{PTAG[pn]}"] = \
             f"{max(get('het', dsg, pn, 'OLS', 'max_lev_max') for dsg in DESIGNS):.2f}"
-    for pn in (0.75, 0.9):
-        dropped = [get("het", dsg, pn, "OLS", "reps") - get("het", dsg, pn, "OLS", "reps_ci")
-                   for dsg in DESIGNS]
-        m[f"SimHetOLSDroppedCountMax{PTAG[pn]}"] = f"{max(dropped):.0f}"
-        m[f"SimHetOLSDroppedMin{PTAG[pn]}"] = pct(min(dropped) / R)
-        m[f"SimHetOLSDroppedMax{PTAG[pn]}"] = pct(max(dropped) / R)
+    # (the text quotes a count at p/n = 0.75 and shares of each cell's replications at 0.9)
+    cells = {pn: [(get("het", dsg, pn, "OLS", "reps"), get("het", dsg, pn, "OLS", "reps_ci"))
+                  for dsg in DESIGNS] for pn in (0.75, 0.9)}
+    m[f"SimHetOLSDroppedCountMax{PTAG[0.75]}"] = f"{max(r - c for r, c in cells[0.75]):.0f}"
+    m[f"SimHetOLSDroppedMin{PTAG[0.9]}"] = pct(min((r - c) / r for r, c in cells[0.9]))
+    m[f"SimHetOLSDroppedMax{PTAG[0.9]}"] = pct(max((r - c) / r for r, c in cells[0.9]))
     # heteroskedastic OLS (CJN): coverage range over the three designs for p/n <= 0.5, and the
     # largest absolute bias over all cells
     low = [r for r in rows if r["errors"] == "het" and r["estimator"] == "OLS" and r["p_over_n"] <= 0.5]
@@ -358,7 +362,7 @@ def read_rows():
     with open(CSV) as f:
         rows = list(csv.DictReader(f))
     for r in rows:
-        r.setdefault("errors", "homo")       # rows without this column are homoskedastic
+        r.setdefault("errors", "homo")       # rows without an errors column are homoskedastic
         r["reps_ci"] = r.get("reps_ci") or r["reps"]
         for k in FIELDS:
             if k not in ("errors", "design", "estimator"):
