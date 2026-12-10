@@ -1,4 +1,4 @@
-# Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation
+# Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation: a research note
 
 Code for the research note by Shimon Rudy Malka. The note estimates `theta0 = x_new' beta0`, the
 value of a high-dimensional linear regression at a given point `x_new`, by rotating the

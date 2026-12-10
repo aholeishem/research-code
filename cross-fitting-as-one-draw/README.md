@@ -61,6 +61,10 @@ There are no tests and no quicker setting: the script always runs the full desig
 The script writes no log. Single-threaded, a full run takes about 3 to 5 minutes, depending on
 the machine.
 
+## Requirements
+
+NumPy, SciPy and scikit-learn, all in the top-level `requirements.txt`.
+
 ## Reproducibility
 
 All random numbers come from one seed (20261209), split by NumPy's `SeedSequence` into one stream

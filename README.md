@@ -7,7 +7,7 @@ results.
 | Folder | Paper |
 | --- | --- |
 | [`rise-and-retreat-of-sparsity/`](rise-and-retreat-of-sparsity/) | *The rise and retreat of sparsity: high-dimensional econometrics in retrospect* |
-| [`debiasing-a-prediction-at-a-given-point/`](debiasing-a-prediction-at-a-given-point/) | *Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation* |
+| [`debiasing-a-prediction-at-a-given-point/`](debiasing-a-prediction-at-a-given-point/) | *Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation: a research note* |
 | [`cross-fitting-as-one-draw/`](cross-fitting-as-one-draw/) | *Cross-fitting as one draw from the split distribution: a research note* |
 | [`prediction-intervals-for-cross-fitted-ml/`](prediction-intervals-for-cross-fitted-ml/) | *Prediction intervals for cross-fitted machine learning: a research note* |
 | [`what-does-a-block-change/`](what-does-a-block-change/) | *What does a block change? Excursion effects of monitor interventions in agent trajectories* |
@@ -16,9 +16,10 @@ results.
 
 The code uses Python 3.12. The versions in `requirements.txt` are those used for the results
 in this repository. Not every paper needs every package: pandas is used only in
-`debiasing-a-prediction-at-a-given-point/` and `what-does-a-block-change/`; cvxpy only by the
-validation in the first of these; pyarrow and statsmodels only in the second (for its cache of
-per-replication results, and in its tests). Each folder's README says what it needs.
+`debiasing-a-prediction-at-a-given-point/` and `what-does-a-block-change/`; cvxpy (with its
+solver Clarabel) only by the validation in the first of these; pyarrow and statsmodels only in
+the second (for its cache of per-replication results, and in its tests). Each folder's README
+says what it needs.
 
 With `pip`:
 

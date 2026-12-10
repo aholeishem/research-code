@@ -92,6 +92,10 @@ Single-threaded, from the logs in `results/`:
 The tests take well under a minute, `make figures` a few seconds, and the quick check with
 two replications per cell about one minute.
 
+## Requirements
+
+NumPy, SciPy, scikit-learn and Matplotlib, all in the top-level `requirements.txt`.
+
 ## Reproducibility
 
 All random numbers come from fixed seeds. The main simulation derives one seed per cell from a

@@ -1,5 +1,6 @@
-# Code for "Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation".
-# Run from this folder. PYTHON defaults to `python` (the environment of the top-level README).
+# Code for "Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation:
+# a research note". Run from this folder. PYTHON defaults to `python` (the environment of the
+# top-level README).
 PYTHON ?= python
 
 # Single-threaded, as in the runs that produced results/.
