@@ -304,8 +304,10 @@ def numbers(rows, minutes):
         return f"{100 * x:.0f}\\%"
 
     reps_all = {int(r["reps"]) for r in rows}
+    if len(reps_all) != 1:  # the text quotes one replication count for every point
+        raise ValueError(f"cells with different replication counts {sorted(reps_all)}")
     m = {
-        "SimN": f"{N}", "SimR": f"{reps_all.pop() if len(reps_all) == 1 else R}",
+        "SimN": f"{N}", "SimR": f"{reps_all.pop()}",
         "SimAlpha": f"{ALPHA}", "SimS": f"{S_SPARSE}",
         "SimMinutes": f"{minutes:.0f}",
     }
