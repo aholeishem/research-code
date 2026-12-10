@@ -9,6 +9,7 @@ results.
 | [`rise-and-retreat-of-sparsity/`](rise-and-retreat-of-sparsity/) | *The rise and retreat of sparsity: high-dimensional econometrics in retrospect* |
 | [`debiasing-a-prediction-at-a-given-point/`](debiasing-a-prediction-at-a-given-point/) | *Debiasing a prediction at a given point: a DML reading of the Zhu-Bradic rotation* |
 | [`cross-fitting-as-one-draw/`](cross-fitting-as-one-draw/) | *Cross-fitting as one draw from the split distribution: a research note* |
+| [`prediction-intervals-for-cross-fitted-ml/`](prediction-intervals-for-cross-fitted-ml/) | *Prediction intervals for cross-fitted machine learning: a research note* |
 
 ## Setting up an environment
 
@@ -42,8 +43,8 @@ python -m pytest -q rise-and-retreat-of-sparsity
 python -m pytest -q debiasing-a-prediction-at-a-given-point
 ```
 
-or, from a paper's folder, `make test`. The folder `cross-fitting-as-one-draw/` has no
-tests.
+or, from a paper's folder, `make test`. The folders `cross-fitting-as-one-draw/` and
+`prediction-intervals-for-cross-fitted-ml/` have no tests.
 
 ## License
 
