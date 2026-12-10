@@ -62,7 +62,7 @@ Set up the environment as described in the top-level README, then run from this 
 
 ```sh
 make test                         # sanity tests
-make tables                       # Tables 1 to 9 from results/ (and the macros of 7 to 9), without re-simulating
+make tables                       # Tables 1 to 9 (and the macros of 7 to 9) from results/, into output/tables/results/
 make sims OUT=output/smoke R=2    # quick check of the main simulation, 2 replications per cell
 make sims                         # the main simulation; overwrites results/
 make joint                        # needs results/truth.csv, which `make sims` writes
@@ -96,7 +96,9 @@ python run_gram.py
 entries of Tables 4 and 5 (bias times 100, to two decimals) sit on a rounding boundary at five
 decimals and can then differ in their last digit from the tables of the run itself, which are
 the ones in `results/`. The tables and macros of `run_joint.py`, `run_boot.py` and `run_vary.py`
-are redrawn exactly.
+are redrawn exactly. So that `results/` keeps the tables of the runs, `make tables` copies its
+inputs to `output/tables/results/` and writes the tables there; `make tables OUT=.` writes into
+`results/`.
 
 ## Run times
 

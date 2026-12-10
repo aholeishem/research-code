@@ -1,7 +1,9 @@
 """Tables, quoted numbers and the figure of the simulation (called by run_sims.py).
 
-Run on its own (`make tables`), it redraws the tables from results/summary.csv, size_null.csv and
-truth.csv, and the figure if the per-replication results of a run are in _cache/."""
+Run on its own, it redraws the tables from results/summary.csv, size_null.csv and truth.csv, and
+the figure if the per-replication results of a run are in _cache/ (results/ and _cache/ of the
+folder SIM_OUT, if set). `make tables` runs it on copies of these files in output/tables/results/,
+so results/ is left as it is."""
 
 import os
 
@@ -470,7 +472,7 @@ def figure(s, raw_path, path):
         ax.spines[sp].set_visible(False)
     ax.tick_params(axis="y", length=0)
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

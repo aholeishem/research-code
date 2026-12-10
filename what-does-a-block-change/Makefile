@@ -5,7 +5,8 @@ PYTHON ?= python
 
 # Single-threaded, as in the runs that produced results/.
 THREADS := OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-# OUT sends all outputs, results included, to another folder (default: results/ of this folder).
+# OUT sends all outputs, results included, to another folder (default: results/ of this folder;
+# for `make tables`, output/tables/results/).
 OUTENV = $(if $(OUT),SIM_OUT=$(OUT))
 
 .PHONY: test sims truth joint boot vary thr gram tables
@@ -53,7 +54,7 @@ thr:
 	$(THREADS) $(OUTENV) $(PYTHON) run_thr.py
 
 # Gram matrix of the control's clipped features on band steps (Lemma 3) and how often the clip
-# binds, 1,000,000 sessions per design (about 25 seconds). Writes gram.csv, numbers_gram.tex and
+# binds, 1,000,000 sessions per design (about 20 seconds). Writes gram.csv, numbers_gram.tex and
 # run_log_gram.txt.
 gram:
 	$(THREADS) $(OUTENV) $(PYTHON) run_gram.py
@@ -61,9 +62,16 @@ gram:
 # Tables and macros from the saved results, without re-simulating (seconds): the six tables of
 # `make sims` from summary.csv, size_null.csv and truth.csv, and the tables and macros of `joint`,
 # `boot` and `vary` from their CSV files. The figure and numbers.tex need the per-replication
-# results of `make sims` (in _cache/), so they are not redrawn here.
+# results of `make sims` (in _cache/), so they are not redrawn here. The inputs are copied from
+# results/ to output/tables/results/ and the tables are written there, so results/ keeps the
+# tables of the runs themselves (see the README); OUT=<folder> reads and writes <folder>/results/
+# instead (OUT=. writes into results/).
+TABLE_INPUTS = summary.csv size_null.csv truth.csv joint_cr2.csv run_log_joint.txt boot.csv \
+	run_log_boot.txt vary.csv run_log_vary.txt
+TABLES_OUT = $(or $(OUT),output/tables)
 tables:
-	$(THREADS) $(OUTENV) $(PYTHON) report.py
-	$(THREADS) $(OUTENV) $(PYTHON) run_joint.py --tables-only
-	$(THREADS) $(OUTENV) $(PYTHON) run_boot.py --tables-only
-	$(THREADS) $(OUTENV) $(PYTHON) run_vary.py --tables-only
+	$(if $(OUT),,mkdir -p output/tables/results && cp $(addprefix results/,$(TABLE_INPUTS)) output/tables/results/)
+	$(THREADS) SIM_OUT=$(TABLES_OUT) $(PYTHON) report.py
+	$(THREADS) SIM_OUT=$(TABLES_OUT) $(PYTHON) run_joint.py --tables-only
+	$(THREADS) SIM_OUT=$(TABLES_OUT) $(PYTHON) run_boot.py --tables-only
+	$(THREADS) SIM_OUT=$(TABLES_OUT) $(PYTHON) run_vary.py --tables-only
